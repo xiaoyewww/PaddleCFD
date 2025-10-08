@@ -1,0 +1,4 @@
+celluloid
+ipython
+pandas
+scikit-learn
