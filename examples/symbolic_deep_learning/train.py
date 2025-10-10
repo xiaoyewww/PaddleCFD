@@ -17,8 +17,8 @@ from ppcfd.models.ppgraphnet.simulate import SimulationDataset
 # from paddle.autograd import Variable
 
 
-paddle.set_device("gpu")
-# paddle.set_device('cpu')
+# paddle.set_device("gpu")
+paddle.set_device("cpu")
 
 # Number of simulations to run (it's fast, don't worry):
 ns = 10000
@@ -225,10 +225,11 @@ for epoch in tqdm(range(epoch, total_epochs)):
     i = 0
     num_items = 0
     while i < batch_per_epoch:
+        # [TODO] cannot read data from dataloader, the error is in dataloader_iter.py(self._reader.read_next_list()[0]), which is incompatible with Data class
         for ginput in trainloader:
             if i >= batch_per_epoch:
                 break
-            opt.zero_grad()
+            opt.clear_gradients(False)
             ginput.x = ginput.x
             ginput.y = ginput.y
             ginput.edge_index = ginput.edge_index
